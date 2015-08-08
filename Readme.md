@@ -33,3 +33,5 @@ var strategy = new snp.Strategy.Cookie({
 	redirectOnRegisterUrl:'/'	
 });
 ```
+
+Strategies are modular meaning you can create your own strategies and have multiple different ones on the same server.
