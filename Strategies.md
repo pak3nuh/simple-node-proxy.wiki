@@ -58,7 +58,7 @@ function MyStrategy(userOptn){
 }
 strat.extendTo(MyStrategy);
 ```
-The callback should have the syntax `doneCb(err,value)`, being **value** a boolean indicating the code was executed. 
+The callback should have the syntax `doneCb(err,value)`, being **value** a boolean indicating the code inside was executed. 
 
 The functions are called in this order:
 
