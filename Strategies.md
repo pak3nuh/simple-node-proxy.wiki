@@ -44,3 +44,28 @@ Here is a list of all the available options:
 * **redirectOnRegisterUrl** If defined, returns 303 status and redirects to URL, else returns 200
 * **redirectOnUnregisterUrl** If defined, returns 303 status and redirects to URL, else returns 200
 * **expires** If defined, must be a string representation on a date for the cookie expiration, else the cookie is set for one session
+
+# ProxyStrategy
+
+This is the base class for the strategies. If you want to add new strategies you should extend from this class.
+```javascript
+var strat = require('./lib/strategies/proxy-strategy');
+function MyStrategy(userOptn){
+    MyStrategy.super_.call(this, check, register, unregister);
+    function check(req,res,doneCb){}
+    function register(req,res,doneCb){} //optional
+    function unregister(req,res,doneCb){} //optional
+}
+strat.extendTo(MyStrategy);
+```
+The callback should have the syntax `doneCb(err,value)`, being **value** a boolean indicating the code was executed. 
+
+The functions are called in this order:
+
+1. **unregister**
+1. **register**
+1. **check**
+
+If **unregister** or **register** are not defined, the library assumes a dummy function that uses the callback with **value** set to false, so it executes the next defined function.
+
+**Please note that the `check` function is the one that should contain the code valitating if it should forward the request, the other two may not be needed. When `doneCb` is called with true on this function the server forwards the request.**
