@@ -35,12 +35,12 @@ server.AddProxy(entry);
 This example sets a server listening to port 80 that sets a cookie if the user accesses the URL `site.example.com/registerapp`. Because the `redirectOnRegisterUrl` is set, it automatically sends a redirect to the desired URL. From now on, all the requests from that browser will redirect to de desired host, until the cookie is unset, either by the URL `site.example.com/unregisterapp` or the user closes the browser.
 
 Here is a list of all the available options:
-* cookieName The name of the cookie to store
-* cookieValue The value for the validation process
-* registerUrl The URL used to register the cookie, must not be used on the destination app
-* unregisterUrl The URL used to delete the cookie, must not be used on the destination app
-* cookiePath The path for the cookie to be set
-* cookieDomain The domain where the cookie will be stored. If not set, assumes the host on the register process. For localhost set 127.0.0.1
-* redirectOnRegisterUrl If defined, returns 303 status and redirects to URL, else returns 200
-* redirectOnUnregisterUrl If defined, returns 303 status and redirects to URL, else returns 200
-* expires If defined, must be a string representation on a date for the cookie expiration, else the cookie is set for one session
+* **cookieName** The name of the cookie to store
+* **cookieValue** The value for the validation process
+* **registerUrl** The URL used to register the cookie, must not be used on the destination app
+* **unregisterUrl** The URL used to delete the cookie, must not be used on the destination app
+* **cookiePath** The path for the cookie to be set
+* **cookieDomain** The domain where the cookie will be stored. If not set, assumes the host on the register process. For localhost set 127.0.0.1
+* **redirectOnRegisterUrl** If defined, returns 303 status and redirects to URL, else returns 200
+* **redirectOnUnregisterUrl** If defined, returns 303 status and redirects to URL, else returns 200
+* **expires** If defined, must be a string representation on a date for the cookie expiration, else the cookie is set for one session
