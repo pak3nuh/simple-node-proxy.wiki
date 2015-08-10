@@ -43,4 +43,4 @@ Here is a list of all the available options:
 * cookieDomain The domain where the cookie will be stored. If not set, assumes the host on the register process. For localhost set 127.0.0.1
 * redirectOnRegisterUrl If defined, returns 303 status and redirects to URL, else returns 200
 * redirectOnUnregisterUrl If defined, returns 303 status and redirects to URL, else returns 200
-expires If defined, must be a string representation on a date for the cookie expiration, else the cookie is set for one session
+* expires If defined, must be a string representation on a date for the cookie expiration, else the cookie is set for one session
